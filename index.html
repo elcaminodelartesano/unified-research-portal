@@ -1,100 +1,264 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El Camino del Artesano</title>
+  <title>José A. Márquez Adán — Theoretical Physics, Biophysics &amp; Complex Systems</title>
+  <meta name="description" content="Unified Research Program on Non-Orientable Quantum Topology, Discrete Holography, and Systemic Biophysics of the Living Organism.">
   <style>
+    :root {
+      --bg: #121212;
+      --surface: #1a1a1a;
+      --border: #2e2e2e;
+      --text: #e0e0e0;
+      --muted: #9a9a9a;
+      --accent: #ffffff;
+      --highlight: #c8b273;
+    }
+    * { box-sizing: border-box; }
     body {
-      background-color: #121212;
-      color: #e0e0e0;
+      background-color: var(--bg);
+      color: var(--text);
       font-family: 'Georgia', serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
+      line-height: 1.7;
       margin: 0;
-      padding: 20px;
+      padding: 40px 20px 80px 20px;
     }
-    .container {
-      max-width: 600px;
-      width: 100%;
-      text-align: center;
-    }
-    h1 {
-      font-size: 2.5rem;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-      color: #ffffff;
-    }
-    blockquote {
-      font-style: italic;
-      color: #a0a0a0;
-      border: none;
-      margin: 20px 0 40px 0;
-      line-height: 1.6;
-    }
-    form {
+    .container { max-width: 860px; margin: 0 auto; }
+    .topbar {
       display: flex;
-      flex-direction: column;
-      gap: 15px;
-      text-align: left;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
     }
-    label {
-      font-size: 0.9rem;
-      color: #888888;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-    input, textarea {
-      background: #1e1e1e;
-      border: 1px solid #333333;
-      color: #ffffff;
-      padding: 12px;
-      border-radius: 4px;
-      font-family: inherit;
-      font-size: 1rem;
-    }
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: #666666;
-    }
-    button {
-      background: #2a2a2a;
-      color: #ffffff;
-      border: 1px solid #444444;
-      padding: 14px;
-      font-size: 1rem;
+    .orcid-badge a { color: var(--muted); text-decoration: none; margin-right: 16px; }
+    .orcid-badge a:hover { color: var(--accent); }
+    .lang-switch button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 12px;
       cursor: pointer;
+      font-size: 0.8rem;
       letter-spacing: 1px;
-      transition: background 0.3s;
-      margin-top: 10px;
+      border-radius: 3px;
+      margin-left: 6px;
     }
-    button:hover {
-      background: #3a3a3a;
+    .lang-switch button.active, .lang-switch button:hover {
+      background: #2a2a2a;
+      color: var(--accent);
+      border-color: #555;
     }
+    header { text-align: center; margin-bottom: 50px; }
+    h1 { font-size: 2.1rem; font-weight: normal; color: var(--accent); margin: 0 0 12px 0; }
+    .subtitle { font-size: 1.05rem; color: var(--muted); font-style: italic; max-width: 700px; margin: 0 auto 20px auto; }
+    .equation-box {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-family: 'Times New Roman', serif;
+      font-size: 1.15rem;
+      color: var(--highlight);
+    }
+    h2 { font-size: 1.35rem; font-weight: normal; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; margin: 48px 0 20px 0; }
+    p { margin: 0 0 16px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 24px 0; }
+    .card { background: var(--surface); border: 1px solid var(--border); padding: 20px; border-radius: 4px; }
+    .card-tag { font-family: sans-serif; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--highlight); display: block; margin-bottom: 6px; }
+    .card h3 { margin: 0 0 10px 0; font-size: 1.1rem; color: var(--accent); font-weight: normal; }
+    .card p { font-size: 0.92rem; color: var(--muted); margin: 0; line-height: 1.55; }
+    .convergence-box { background: var(--surface); border-left: 3px solid var(--highlight); padding: 18px 22px; margin: 24px 0; font-size: 0.96rem; }
+    .cal-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 10px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .cal-row a { color: var(--highlight); text-decoration: none; }
+    .cal-row a:hover { text-decoration: underline; }
+    .status-pub { color: #8fbc8f; font-family: sans-serif; font-size: 0.78rem; text-transform: uppercase; }
+    .status-next { color: var(--muted); font-family: sans-serif; font-size: 0.78rem; }
+    form { display: flex; flex-direction: column; gap: 14px; max-width: 580px; margin: 24px auto 0 auto; }
+    label { font-family: sans-serif; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    input, textarea { background: var(--surface); border: 1px solid var(--border); color: var(--accent); padding: 12px; border-radius: 4px; font-family: inherit; font-size: 0.95rem; }
+    button.submit-btn { background: #252525; color: var(--accent); border: 1px solid #444; padding: 14px; font-size: 0.95rem; cursor: pointer; letter-spacing: 1px; margin-top: 6px; }
+    button.submit-btn:hover { background: #333; }
+    footer { text-align: center; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+    [data-lang="es"] { display: none; }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>׳א</h1>
-    <blockquote>
-      «El registro del vaciado. La presencia del artesano en la materia y en el silencio.»<br><br>
-      Este es un canal reservado para la correspondencia, el eco de la obra y el registro de taller de <strong>El Camino del Artesano</strong>.
-    </blockquote>
+    <div class="topbar">
+      <div class="orcid-badge">
+        <a href="https://orcid.org" target="_blank" rel="noopener">ORCID: 0009-0001-1088-5071</a>
+        <a href="https://doi.org" target="_blank" rel="noopener">Zenodo Umbrella DOI</a>
+      </div>
+      <div class="lang-switch">
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-es" onclick="setLang('es')">ES</button>
+      </div>
+    </div>
+    <!-- ENGLISH VERSION -->
+    <div data-lang="en">
+      <header>
+        <h1>Unified Research Program:<br>Non-Orientable Topology &amp; Systemic Biophysics</h1>
+        <p class="subtitle">José A. Márquez Adán · Independent Researcher in Theoretical Physics, Biophysics &amp; Complex Systems (Málaga, Spain)</p>
+        <div class="equation-box">Φ₀ = ∮<sub>ℳα</sub> (e<sup>iπ</sup> + 1) c · Z<sub>bulk</sub> = 0 &nbsp;|&nbsp; K₂₂ (231) &nbsp;|&nbsp; 137 → 169 → 181</div>
+      </header>
 
-    <form action="https://formspree.io/f/xzeprjkl" method="POST">
-      <label for="name">Nombre / Pseudónimo</label>
-      <input type="text" id="name" name="name" required placeholder="Tu nombre...">
+      <h2>1. Core Line of Investigation</h2>
+      <p>Contemporary science suffers from severe disciplinary fragmentation: quantum gravity, particle physics, complex systems, and cellular biophysics operate in isolated compartments with incompatible formalisms. This research program addresses that divide through a <strong>scale-invariant geometric and physical framework</strong>:</p>
+      <p>• <strong>Discrete Boundary &amp; Non-Orientable Bulk:</strong> Spacetime, vacuum equilibrium (Φ₀ = 0), and inertial mass emerge from discrete boundary information (<em>K</em>₂₂ graph, 231 coupling channels) projected onto non-orientable 3D/4D toroidal Möbius manifolds scaled by the Tribonacci constant (α ≈ 1.83928, dimensional torsion δ<sub>T</sub> ≈ 0.22125).</p>
+      <p>• <strong>Low-Entropy Living Systems:</strong> At the mesoscopic scale, the human organism operates as a dissipative toroidal resonator sustained by structured interfacial water (H₃O₂⁻), colloidal Zeta potential stability (ζ = −15 to −25 mV), piezoelectric collagen networks, and baroreflex autonomic synchronization (0.1 Hz).</p>
 
-      <label for="email">Correo Electrónico</label>
-      <input type="email" id="email" name="email" required placeholder="tu@email.com">
+      <h2>2. The Six Public Categories &amp; Structural Convergence</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="card-tag">Category I · 7 Volumes</span>
+          <h3>Tratados (Systemic Biophysics)</h3>
+          <p><em>The Toroidal Chassis (Vol. 0) + 6 Treatises.</em> Vortex hemodynamics, mitochondrial NIR photodynamics, glymphatic clearance, vagal osmosis, and fascial thixotropy.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Category II · 11 Volumes</span>
+          <h3>Monográficos (Theoretical Physics)</h3>
+          <p><em>Manifesto + 10 Monographs.</em> Non-orientable Möbius topology, Berry phase (γ = π), <em>K</em>₂₂ (231) boundary graphs, Higgs-torus mass emergence, and lossless compression.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Category III · 7 Volumes</span>
+          <h3>Secuelas (Projective Geometry)</h3>
+          <p><em>7 Sequels.</em> Chiral dodecahedron (5+5 tetrahedra), 600-cell (<em>H</em>₄) Hopf fibration, Tribonacci attractors, topological impedance (137 → 169 → 181), and on-demand rendering.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Category IV · 7 Volumes</span>
+          <h3>Corolarios (Cosmological Synthesis)</h3>
+          <p><em>7 Corollaries.</em> Non-orientable thermodynamics, scale latency operator (Λ<sub>c</sub> ≈ 3.90 × 10²⁷), atomic–celestial correspondence, network phase transitions, and epigenetics.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Category V · 8 Volumes</span>
+          <h3>Bridges Series (Inter-Domain Coupling)</h3>
+          <p><em>Manifesto + 6 Bridges + Coda.</em> Egocentric rendering, 44 → 12 → 11 dimensional projection, continuous awareness window <em>W(t)</em>, physics of <em>qualia</em>, and resonant memory.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Category VI · 6 Volumes</span>
+          <h3>Semillas (Applied Field Protocols)</h3>
+          <p><em>Seed 0 + 5 Operational Manuals.</em> Actionable, non-invasive protocols for autonomic regulation (0.1 Hz), NIR/grounding charging, low-entropy hydration, and biotensegrity.</p>
+        </div>
+      </div>
 
-      <label for="message">Mensaje / Registro</label>
-      <textarea id="message" name="message" rows="5" required placeholder="Escribe tu mensaje al taller..."></textarea>
+      <div class="convergence-box">
+        <strong>How the Six Series Converge (The Triple Scale Bridge):</strong><br><br>
+        <strong>1. Top-Down (Monográficos → Secuelas → Corolarios):</strong> Deduces how discrete boundary algebra and non-orientable topology generate vacuum stability, particle generations, and celestial mechanics.<br>
+        <strong>2. Bottom-Up (Tratados → Semillas):</strong> Demonstrates how living tissues exploit the exact same low-dissipation physics (<em>R</em> → 0) via interfacial water (H₃O₂⁻) and cardiorespiratory resonance.<br>
+        <strong>3. Coupling Interface &amp; Technology Transfer (Bridges Series + 42 Patent Architectures):</strong> Bridges boundary physics with cognitive resonance and translates these invariants into 42 patent-pending industrial inventions.
+      </div>
 
-      <button type="submit">Enviar al Taller</button>
+      <h2>3. Publication Calendar &amp; Open-Access DOIs (2026–2027)</h2>
+      <div class="cal-row"><span><strong>El Chasis Toroidal (Vol. 0)</strong> · Tratados</span><span><span class="status-pub">Published</span> · <a href="https://doi.org" target="_blank">10.5281/zenodo.25090086</a></span></div>
+      <div class="cal-row"><span><strong>Tratado N.º 1:</strong> Mitochondrial Photodynamics · Tratados</span><span><span class="status-pub">Published</span> · <a href="https://doi.org" target="_blank">10.5281/zenodo.25202968</a></span></div>
+      <div class="cal-row"><span><strong>Tratado N.º 2:</strong> Neuro-Biosecurity &amp; Memory · Tratados</span><span><span class="status-pub">Published</span> · <a href="https://doi.org" target="_blank">10.5281/zenodo.25252116</a></span></div>
+      <div class="cal-row"><span><strong>Tratado N.º 3:</strong> Informational Physics of Food · Tratados</span><span><span class="status-pub">Published</span> · <a href="https://doi.org" target="_blank">10.5281/zenodo.25666029</a></span></div>
+      <div class="cal-row"><span><strong>Monográfico N.º I:</strong> Holographic Emergence · Monográficos</span><span><span class="status-pub">Published</span> · <a href="https://doi.org" target="_blank">10.5281/zenodo.25345580</a></span></div>
+      <div class="cal-row"><span><strong>Monográfico N.º II:</strong> Quantum Topology &amp; Vacuum · Monográficos</span><span><span class="status-pub">Published</span> · <a href="https://doi.org" target="_blank">10.5281/zenodo.25390884</a></span></div>
+      <div class="cal-row"><span><strong>Tratados N.º 4–6 &amp; Monográficos N.º III–X</strong></span><span class="status-next">Scheduled · Jan – Feb 2027</span></div>
+      <div class="cal-row"><span><strong>Secuelas I–VII &amp; Corolarios I–VII</strong></span><span class="status-next">Scheduled · Mar – Sep 2027</span></div>
+      <div class="cal-row"><span><strong>Bridges Series (I–VI + Coda) &amp; Semillas (0 + I–V)</strong></span><span class="status-next">Scheduled · Oct – Dec 2027</span></div>
+    </div>
+    <!-- VERSIÓN EN ESPAÑOL -->
+    <div data-lang="es">
+      <header>
+        <h1>Programa Unificado de Investigación:<br>Topología No Orientable y Biofísica Sistémica</h1>
+        <p class="subtitle">José A. Márquez Adán · Investigador Independiente en Física Teórica, Biofísica y Sistemas Complejos (Málaga, España)</p>
+        <div class="equation-box">Φ₀ = ∮<sub>ℳα</sub> (e<sup>iπ</sup> + 1) c · Z<sub>bulk</sub> = 0 &nbsp;|&nbsp; K₂₂ (231) &nbsp;|&nbsp; 137 → 169 → 181</div>
+      </header>
+
+      <h2>1. Línea Principal de Investigación</h2>
+      <p>La ciencia contemporánea padece una profunda fragmentación disciplinar: la gravedad cuántica, la física de partículas, los sistemas complejos y la biofísica celular operan en compartimentos estancos. Este programa articula una <strong>arquitectura geométrica y física invariante de escala</strong>:</p>
+      <p>• <strong>Frontera Discreta y Volumen No Orientable:</strong> El espacio-tiempo, el equilibrio del vacío (Φ₀ = 0) y la masa inercial emergen de información discreta en frontera (grafo <em>K</em>₂₂ de 231 canales) proyectada sobre variedades toroidales de Möbius no orientables escaladas por la constante de Tribonacci (α ≈ 1,83928, torsión dimensional δ<sub>T</sub> ≈ 0,22125).</p>
+      <p>• <strong>Sistemas Vivos de Baja Entropía:</strong> En la escala mesoscópica, el organismo humano opera como un resonador toroidal disipativo sostenido por agua interfacial estructurada (H₃O₂⁻), estabilidad coloidal del Potencial Zeta (ζ = −15 a −25 mV), redes piezoeléctricas de colágeno y sincronización autonómica barorrefleja (0,1 Hz).</p>
+
+      <h2>2. Las Seis Categorías Públicas y su Convergencia</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="card-tag">Categoría I · 7 Volúmenes</span>
+          <h3>Tratados (Biofísica Sistémica)</h3>
+          <p><em>El Chasis Toroidal (Vol. 0) + 6 Tratados.</em> Hemodinámica de vórtices, fotodinámica mitocondrial NIR, barrido glinfático, ósmosis vagal y tixotropía fascial.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Categoría II · 11 Volúmenes</span>
+          <h3>Monográficos (Física Teórica)</h3>
+          <p><em>Manifiesto + 10 Monográficos.</em> Topología de Möbius no orientable, fase de Berry (γ = π), grafos <em>K</em>₂₂ (231), masa emergente (Higgs) y compresión sin pérdida.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Categoría III · 7 Volúmenes</span>
+          <h3>Secuelas (Geometría Proyectiva)</h3>
+          <p><em>7 Secuelas.</em> Dodecaedro quiral (5+5 tetraedros), 600-celdas (<em>H</em>₄) y fibración de Hopf, atractores de Tribonacci, impedancia (137 → 169 → 181) y renderizado bajo demanda.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Categoría IV · 7 Volúmenes</span>
+          <h3>Corolarios (Síntesis Cosmológica)</h3>
+          <p><em>7 Corolarios.</em> Termodinámica no orientable, operador de latencia (Λ<sub>c</sub> ≈ 3,90 × 10²⁷), correspondencia átomo–cosmos, transiciones críticas de red y epigenética.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Categoría V · 8 Volúmenes</span>
+          <h3>Bridges Series (Puentes entre Capas)</h3>
+          <p><em>Manifiesto + 6 Bridges + Coda.</em> Renderizado egocéntrico, proyección 44 → 12 → 11, ventana continua de conciencia <em>W(t)</em>, física de los <em>qualia</em> y memoria resonante.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Categoría VI · 6 Volúmenes</span>
+          <h3>Semillas (Protocolos de Campo)</h3>
+          <p><em>Semilla 0 + 5 Manuales Operativos.</em> Protocolos prácticos no invasivos de regulación vagal (0,1 Hz), carga Sol–Tierra (NIR/Grounding), agua viva y biotensegridad.</p>
+        </div>
+      </div>
+
+      <div class="convergence-box">
+        <strong>Cómo Convergen las Seis Series (El Puente Triple de Escala):</strong><br><br>
+        <strong>1. De arriba abajo (Monográficos → Secuelas → Corolarios):</strong> Deduce cómo el álgebra discreta de frontera y la topología no orientable generan el equilibrio del vacío, las generaciones de partículas y la mecánica celeste.<br>
+        <strong>2. De abajo arriba (Tratados → Semillas):</strong> Demuestra cómo los tejidos vivos aprovechan exactamente la misma física de mínima disipación (<em>R</em> → 0) mediante el agua interfacial (H₃O₂⁻) y la resonancia cardiorrespiratoria.<br>
+        <strong>3. Interfaz de Acoplamiento y Transferencia (Bridges Series + 42 Invenciones Técnicas):</strong> Une la física de frontera con la cognición resonante y traduce estos invariantes en 42 arquitecturas técnicas patentables.
+      </div>
+
+      <h2>3. Calendario de Publicación y DOIs Oficiales (2026–2027)</h2>
+      <div class="cal-row"><span><strong>El Chasis Toroidal (Vol. 0)</strong> · Tratados</span><span><span class="status-pub">Publicado</span> · <a href="https://doi.org" target="_blank">10.5281/zenodo.25090086</a></span></div>
+      <div class="cal-row"><span><strong>Tratado N.º 1:</strong> Fotodinámica Mitocondrial · Tratados</span><span><span class="status-pub">Publicado</span> · <a href="https://doi.org" target="_blank">10.5281/zenodo.25202968</a></span></div>
+      <div class="cal-row"><span><strong>Tratado N.º 2:</strong> Neuro-Bioseguridad y Memoria · Tratados</span><span><span class="status-pub">Publicado</span> · <a href="https://doi.org" target="_blank">10.5281/zenodo.25252116</a></span></div>
+      <div class="cal-row"><span><strong>Tratado N.º 3:</strong> Física Informacional del Alimento · Tratados</span><span><span class="status-pub">Publicado</span> · <a href="https://doi.org" target="_blank">10.5281/zenodo.25666029</a></span></div>
+      <div class="cal-row"><span><strong>Monográfico N.º I:</strong> Emergencia Holográfica · Monográficos</span><span><span class="status-pub">Publicado</span> · <a href="https://doi.org" target="_blank">10.5281/zenodo.25345580</a></span></div>
+      <div class="cal-row"><span><strong>Monográfico N.º II:</strong> Topología Cuántica y Vacío · Monográficos</span><span><span class="status-pub">Publicado</span> · <a href="https://doi.org" target="_blank">10.5281/zenodo.25390884</a></span></div>
+      <div class="cal-row"><span><strong>Tratados N.º 4–6 y Monográficos N.º III–X</strong></span><span class="status-next">Programado · Ene – Feb 2027</span></div>
+      <div class="cal-row"><span><strong>Secuelas I–VII y Corolarios I–VII</strong></span><span class="status-next">Programado · Mar – Sep 2027</span></div>
+      <div class="cal-row"><span><strong>Bridges Series (I–VI + Coda) y Semillas (0 + I–V)</strong></span><span class="status-next">Programado · Oct – Dic 2027</span></div>
+    </div>
+    <h2>4. Academic &amp; Industrial Correspondence / Correspondencia</h2>
+    <p style="color: var(--muted); font-size: 0.92rem;">Direct channel for peer-review discussion, experimental collaboration, or technology licensing inquiries.</p>
+
+    <form action="https://formspree.io" method="POST">
+      <label for="name">Name / Nombre</label>
+      <input type="text" id="name" name="name" required placeholder="Dr. / Prof. / Name...">
+
+      <label for="email">Email / Correo Electrónico</label>
+      <input type="email" id="email" name="email" required placeholder="name@institution.org">
+
+      <label for="message">Message / Mensaje</label>
+      <textarea id="message" name="message" rows="5" required placeholder="Inquiry or scientific correspondence..."></textarea>
+
+      <button type="submit" class="submit-btn">Send Correspondence / Enviar</button>
     </form>
+
+    <footer>
+      © 2026–2027 José Antonio Márquez Adán · Olivar de Campoo, Málaga, Spain · Open-Access Research Portal
+    </footer>
   </div>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.style.display = (el.getAttribute('data-lang') === lang) ? 'block' : 'none';
+      });
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+    }
+  </script>
 </body>
 </html>
