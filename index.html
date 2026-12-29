@@ -29,6 +29,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 16px;
       margin-bottom: 40px;
@@ -37,6 +39,7 @@
     }
     .orcid-badge a { color: var(--muted); text-decoration: none; margin-right: 16px; }
     .orcid-badge a:hover { color: var(--accent); }
+    .orcid-badge a.podcast-link { color: var(--highlight); }
     .lang-switch button {
       background: transparent;
       border: 1px solid var(--border);
@@ -85,6 +88,8 @@
     button.submit-btn { background: #252525; color: var(--accent); border: 1px solid #444; padding: 14px; font-size: 0.95rem; cursor: pointer; letter-spacing: 1px; margin-top: 6px; }
     button.submit-btn:hover { background: #333; }
     footer { text-align: center; margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+    footer a { color: var(--highlight); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
     [data-lang="es"] { display: none; }
   </style>
 </head>
@@ -94,6 +99,7 @@
       <div class="orcid-badge">
         <a href="https://orcid.org" target="_blank" rel="noopener">ORCID: 0009-0001-1088-5071</a>
         <a href="https://doi.org" target="_blank" rel="noopener">Zenodo Umbrella DOI</a>
+        <a href="https://spotify.com" target="_blank" rel="noopener" class="podcast-link">🎧 Podcast (Spotify)</a>
       </div>
       <div class="lang-switch">
         <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
@@ -249,7 +255,7 @@
     </form>
 
     <footer>
-      © 2026–2027 José Antonio Márquez Adán · Olivar de Campoo, Málaga, Spain · Open-Access Research Portal
+      © 2026–2027 José Antonio Márquez Adán · Olivar de Campoo, Málaga, Spain · Open-Access Research Portal · <a href="https://spotify.com" target="_blank" rel="noopener">Listen on Spotify</a>
     </footer>
   </div>
 
